@@ -1,0 +1,26 @@
+
+name: Build Miyoo Bouncing Sphere
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Get project
+        uses: actions/checkout@v4
+
+      - name: Prepare build environment
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git
+
+      - name: Check project files
+        run: |
+          echo "Project checked out successfully"
+          find . -maxdepth 3 -type f
